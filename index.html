@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azriezal | Computer Science Student</title>
+<meta name="description" content="Portfolio of Muhammad Azriezal bin Azmi, computer science student from Kelantan.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f1;--card:#fff;--text:#10261f;--muted:#4d665d;--accent:#0b7a5b;--pop:#f2b824}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f201b;--card:#183029;--text:#e6f4ee;--muted:#a3bfb4;--accent:#5ed6ab}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1.05rem/1.65 system-ui,sans-serif}
+a{color:var(--accent)}
+nav,section,header,footer{max-width:62rem;margin:auto;padding:1.25rem}
+nav{display:flex;justify-content:flex-end;gap:1.5rem}
+header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;min-height:75vh}
+h1{font-size:clamp(3rem,13vw,8rem);line-height:.95;margin:0;letter-spacing:-.03em;text-shadow:3px 3px 0 var(--pop),6px 6px 0 var(--accent)}
+h2{font-size:2rem;margin:2rem 0 1rem}
+h3{margin:0 0 .4rem;line-height:1.3}
+.photo{width:14rem;height:18rem;object-fit:cover;object-position:top;border-radius:1rem;box-shadow:14px 14px 0 var(--accent);transform:perspective(700px) rotateY(-12deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.card{background:var(--card);padding:1.5rem;border-radius:1rem;border-bottom:6px solid var(--accent);transition:transform .15s}
+.card p{margin:.4rem 0}
+small,.muted{color:var(--muted)}
+.row{border-left:4px solid var(--pop);padding-left:1rem;margin-bottom:1.5rem}
+@media(max-width:40rem){header{grid-template-columns:1fr;min-height:0}.photo{width:11rem;height:14rem}}
+
+#bar{position:fixed;top:0;left:0;height:5px;width:100%;background:var(--pop);transform-origin:left;transform:scaleX(0);z-index:9}
+.sym{position:fixed;bottom:-3rem;z-index:-1;color:var(--accent);opacity:.25;font:700 1.6rem monospace;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-25deg)}}
+h1 span:hover{color:var(--accent);translate:0 -10px;transition:.2s}
+#type{font:700 1.2rem monospace;color:var(--accent);min-height:2em}
+#type::after{content:"|";animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -18px;box-shadow:20px 26px 0 var(--pop)}}
+.hide{opacity:0;translate:0 50px}
+.card,.row,h2,li{transition:opacity .7s,translate .7s,transform .15s}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(242,184,36,.25) 50%,transparent 65%);translate:-100% 0;transition:translate .7s}
+.card:hover::after{translate:100% 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
+
+/* Tema kuning-hitam (override) */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--text:#161616;--muted:#5c5c5c;--accent:#161616;--pop:#fbbf24}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,nav{font-family:'IBM Plex Mono',monospace}
+nav{justify-content:center;flex-wrap:wrap;font-weight:700}
+nav a{text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--pop)}
+header{grid-template-columns:1.2fr 1fr}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);text-shadow:none;margin:.3rem 0}
+#type{color:#a16207;font-size:1.5rem}
+.hero{position:relative;isolation:isolate;text-align:center}
+.hero::before,.blob{content:"";position:absolute;inset:8% 0 0;background:var(--pop);border-radius:60% 40% 55% 45%/55% 50% 50% 45%;z-index:-1;animation:morph 9s ease-in-out infinite alternate}
+@keyframes morph{50%{border-radius:40% 60% 40% 60%/45% 60% 40% 55%}to{border-radius:55% 45% 65% 35%/60% 40% 60% 40%;rotate:6deg}}
+.photo{width:100%;max-width:22rem;height:auto;box-shadow:none;border-radius:0 0 45% 45%;transform:none;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.btn{display:inline-block;padding:.75rem 1.4rem;margin:0 .6rem .6rem 0;border-radius:6px;background:var(--pop);color:#161616;font-weight:700;text-decoration:none;transition:translate .2s,box-shadow .2s}
+.btn.dark{background:#161616;color:#fff}
+.btn:hover{translate:0 -4px;box-shadow:0 8px 18px #0003}
+.card{border:0;box-shadow:0 8px 30px #0001}
+.card:hover{box-shadow:0 14px 40px #0003}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2.5rem;align-items:center}
+.hi{position:relative;isolation:isolate;font:700 clamp(4rem,12vw,7rem)/1 'Caveat',cursive;text-align:center;padding:4rem 0;color:#161616}
+.tags span{display:inline-block;background:#161616;color:#fff;padding:.4rem .9rem;margin:.25rem;border-radius:99px;transition:.2s}
+.tags span:hover{background:var(--pop);color:#161616;scale:1.1}
+.sym{color:#d97706}
+@media(max-width:40rem){header{grid-template-columns:1fr}.photo{width:100%;height:auto;max-width:17rem}}
+.hero .photo{max-width:24rem;border-radius:0 0 30% 30%;filter:drop-shadow(0 12px 18px #0004)}
+.pic{position:relative;isolation:isolate;text-align:center}
+.pic b{display:block;font:700 4.5rem/1.1 'Caveat',cursive;animation:wave 2.5s ease-in-out infinite}
+.pic img{width:100%;max-width:20rem;display:block;margin:auto;border-radius:0 0 45% 45%;transition:.4s}
+.pic img:hover{scale:1.06;rotate:-3deg}
+@keyframes wave{50%{rotate:-6deg;scale:1.08}}
+.badge{position:absolute;background:#161616;color:#fff;padding:.4rem .9rem;border-radius:99px;font-weight:700;animation:float 3s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+
+<header>
+  <div>
+    <p>Hi! I’m Muhammad</p>
+    <h1 aria-label="Azriezal">AZRIEZAL</h1>
+    <p id="type" aria-hidden="true">Web Developer</p>
+    <p>Computer science student who builds web systems and works with machine learning.</p>
+    <a class="btn" href="#work">See my work</a><a class="btn dark" href="#contact">Contact me</a>
+  </div>
+  <div class="hero"><img class="photo" src="hero.png" alt="Portrait of Muhammad Azriezal"><span class="badge" style="left:0;top:30%">&lt;/&gt; Developer</span><span class="badge" style="right:0;bottom:18%;animation-delay:-1.5s">AI &amp; ML</span></div>
+</header>
+
+<section class="grid">
+  <div class="card"><h3>Web Developer</h3><small>PHP, Laravel, JavaScript</small></div>
+  <div class="card"><h3>Machine Learning</h3><small>Facial recognition, sentiment analysis</small></div>
+  <div class="card"><h3>Database</h3><small>MySQL, data cleaning</small></div>
+</section>
+
+<section id="about" class="split">
+  <div class="pic"><div class="blob"></div><b>Hi There!</b><img src="about.png" alt="Muhammad Azriezal in a suit"></div>
+  <div>
+    <h2>About me</h2>
+    <p>I’m from Kelantan and currently taking a Bachelor of Computer Science (Hons.) at UiTM. I’m looking for an industrial training placement from March to June 2027.</p>
+    <h3>My skills</h3>
+    <p class="tags"><span>PHP</span><span>Python</span><span>Java</span><span>JavaScript</span><span>HTML &amp; CSS</span><span>MySQL</span><span>Laravel</span><span>WordPress</span><span>WEKA</span><span>Linux</span></p>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="grid">
+    <article class="card"><h3>UiTM College Merit System</h3><p>Facial recognition with anti-spoofing for attendance and merit records. Diploma final year project.</p><small>Python, FaceNet512, Laravel, MySQL</small></article>
+    <article class="card"><h3>Hotel Sentiment Analysis</h3><p>Compared Naive Bayes, Decision Tree and Random Forest on Google reviews of Berjaya Times Square Hotel.</p><small>TF-IDF, WEKA, RapidMiner</small></article>
+    <article class="card"><h3>Food Waste and Stock System</h3><p>Stock tracking, dashboards and inventory reports for Fiza Steamboat and Grill.</p><small>MySQL, JavaScript, HTML, CSS</small></article>
+    <article class="card"><h3>Campus Marketplace</h3><p>A platform for students to buy and sell second-hand items.</p><small>PHP, HTML, NetBeans</small></article>
+    <article class="card"><h3>Syair Digital Collection</h3><p>Browse and manage traditional Malay syair in one place.</p><small>PHP, MySQL, JavaScript</small></article>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience and study</h2>
+  <div class="row"><h3>Bachelor of Computer Science (Hons.)</h3><span class="muted">UiTM Kuala Terengganu, October 2025 to present. CGPA 3.51</span></div>
+  <div class="row"><h3>Database Management Intern, HIT Digital &amp; Marketing</h3><span class="muted">September 2024 to February 2025</span><p>Managed data for two crowdfunding campaigns that raised about RM60,000 combined, and built a WordPress e-commerce site.</p></div>
+  <div class="row"><h3>Diploma in Computer Science</h3><span class="muted">UiTM Machang, October 2022 to March 2025. CGPA 3.44</span></div>
+  <h2>Certificates</h2>
+  <ul>
+    <li>International Teach Aid Convention (iTACH 2026)</li>
+    <li>IBM Artificial Intelligence Fundamentals</li>
+    <li>Pride Innovation Showcase, 13th Edition (2026)</li>
+  </ul>
+</section>
+
+<footer id="contact">
+  <h2>Let’s work together</h2>
+  <p><a href="mailto:azriezalm69@gmail.com">azriezalm69@gmail.com</a></p>
+</footer>
+
+<script>
+// Kesan 3D: kad condong ikut kursor
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  });
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('bar').style.transform = `scaleX(${scrollY / max})`;
+});
+if (!calm) {
+  // Nama: setiap huruf jatuh satu-satu
+  const h1 = document.querySelector('h1');
+  h1.innerHTML = [...h1.textContent].map((c, i) =>
+    `<span aria-hidden="true" style="animation-delay:${i * 0.09}s">${c}</span>`).join('');
+
+  // Teks menaip
+  const words = ['Web Developer', 'Machine Learning Enthusiast', 'Database Management'];
+  const el = document.getElementById('type');
+  let w = 0, n = 0, step = 1;
+  (function type() {
+    el.textContent = words[w].slice(0, n);
+    let wait = step > 0 ? 90 : 40;
+    if (n === words[w].length && step > 0) { step = -1; wait = 1400; }
+    else if (n === 0 && step < 0) { step = 1; w = (w + 1) % words.length; }
+    n += step;
+    setTimeout(type, wait);
+  })();
+
+  // Simbol code melayang
+  ['{ }', '</>', ';', '#', '01', '( )', '=>', 'SQL', 'php', '[ ]'].forEach((t, i) => {
+    const s = document.createElement('span');
+    s.className = 'sym';
+    s.textContent = t;
+    s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = `left:${i * 10 + 2}%;animation-duration:${12 + i % 5 * 3}s;animation-delay:-${i * 2.3}s`;
+    document.body.appendChild(s);
+  });
+
+  // Muncul bila scroll
+  const seen = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.remove('hide'); seen.unobserve(x.target); }
+  }));
+  document.querySelectorAll('.card,.row,h2,li').forEach(x => { x.classList.add('hide'); seen.observe(x); });
+}
+</script>
+</body>
+</html>
